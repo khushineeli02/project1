@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard - Real-Time Transit</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* minimal addition so `dark:` works when we toggle the `dark` class */
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="font-sans bg-gray-50 dark:bg-gray-900 dark:text-white transition">
+
+  <!-- Top Navbar -->
+  <header class="bg-blue-700 dark:bg-blue-900 text-white py-4 shadow">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <h1 class="text-2xl font-bold">Real-Time Transit | User Dashboard</h1>
+      <div class="flex gap-3">
+        <!-- changed only the attribute: added id so script.js can control/persist dark mode -->
+        <button id="dark-toggle" class="bg-white text-blue-700 px-3 py-1 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-white">🌓 Mode</button>
+        <a href="index.html" class="bg-white text-blue-700 px-4 py-2 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-white">Logout</a>
+      </div>
+    </div>
+  </header> 
+
+  <!-- Main Layout -->
+  <div class="grid md:grid-cols-4 gap-6 p-6">
+
+    <!-- Sidebar: Routes, Alerts, Favorites -->
+    <aside class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+      <h2 class="text-lg font-semibold mb-3">Routes & Alerts</h2>
+      <input type="text" placeholder="Search route..." class="w-full mb-3 p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+      
+      <div class="mb-4">
+        <h3 class="text-md font-semibold mb-2">Favorite Routes</h3>
+        <div class="space-y-2">
+          <button class="w-full bg-blue-700 text-white py-1 rounded-lg hover:bg-blue-800">Route A</button>
+          <button class="w-full bg-blue-700 text-white py-1 rounded-lg hover:bg-blue-800">Route C</button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-md font-semibold mb-2">Live Alerts</h3>
+        <!-- added id so script.js can populate alerts without changing visuals -->
+        <ul id="alerts-list" class="text-sm text-gray-600 dark:text-gray-300 space-y-1 max-h-40 overflow-y-auto">
+          <li>⚠️ Traffic delay on Route B</li>
+          <li>✅ Route A on time</li>
+          <li>⚠️ Construction on Route C</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Map Section -->
+    <main class="md:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+      <div class="p-4 border-b dark:border-gray-600">
+        <h2 class="text-lg font-semibold">Live Map & ETA</h2>
+      </div>
+      <div class="h-[450px]">
+        <div id="map" class="w-full h-full rounded-lg"></div>
+      </div>
+      <div class="p-4 border-t dark:border-gray-600 text-sm">
+        <p><strong>Selected Bus:</strong> Bus #12 | Last Stop: Central Station | Next Stop: City Mall | ETA: 12 mins</p>
+      </div>
+    </main>
+
+    <!-- Right Panel: Trip Planner, Weather, History, Points -->
+    <aside class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+      <h2 class="text-lg font-semibold mb-3">Trip Planner</h2>
+      <!-- added ids to inputs + button so script.js can read and submit without changing layout -->
+      <input id="origin" type="text" placeholder="Start Point" class="w-full mb-2 p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+      <input id="destination" type="text" placeholder="Destination" class="w-full mb-2 p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+      <button id="plan-trip-btn" class="w-full bg-blue-700 text-white py-2 rounded-lg hover:bg-blue-800">Plan Trip</button>
+
+      <div class="mt-5">
+        <h3 class="text-md font-semibold mb-1">Weather Info</h3>
+        <div class="bg-gray-100 dark:bg-gray-700 p-2 rounded-lg text-gray-700 dark:text-gray-200 text-sm">☀️ 28°C | Clear Sky</div>
+      </div>
+
+      <div class="mt-5">
+        <h3 class="text-md font-semibold mb-2">Trip History</h3>
+        <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1 max-h-32 overflow-y-auto">
+          <li>Route A → B | 8:30 AM</li>
+          <li>Route C → D | 10:00 AM</li>
+          <li>Route B → C | 1:15 PM</li>
+        </ul>
+      </div>
+
+      <div class="mt-5">
+        <h3 class="text-md font-semibold mb-2">Your Points</h3>
+        <div class="bg-green-100 dark:bg-green-800 p-4 rounded-lg text-center">
+          <p class="text-2xl font-bold text-green-600 dark:text-green-400">120</p>
+          <p class="text-gray-500 text-sm dark:text-gray-300">Trips Completed: 5</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

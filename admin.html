@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Real-Time Transit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body class="font-sans bg-gray-50 dark:bg-gray-900 dark:text-white transition">
+
+  <!-- Top Navbar -->
+  <header class="bg-gray-800 dark:bg-gray-900 text-white py-4 shadow">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <h1 class="text-2xl font-bold">Admin Dashboard | Real-Time Transit</h1>
+      <div class="flex gap-3">
+        <button id="dark-toggle" class="bg-white text-gray-800 px-3 py-1 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-white">🌓 Mode</button>
+        <a href="index.html" class="bg-white text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-white">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="grid md:grid-cols-6 gap-6 p-6">
+    <!-- Sidebar -->
+    <aside class="md:col-span-1 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 space-y-4">
+      <h2 class="text-lg font-semibold mb-2">Navigation</h2>
+      <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+        <li class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">Dashboard</li>
+        <li class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">Vehicles</li>
+        <li class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">Routes</li>
+        <li class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">Alerts</li>
+        <li class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">Analytics</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="md:col-span-5 space-y-6">
+
+      <!-- Key Metrics Cards -->
+      <div class="grid md:grid-cols-4 gap-4">
+        <div class="bg-blue-100 dark:bg-blue-800 p-4 rounded-xl text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">Vehicles Active</p>
+          <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">12</p>
+        </div>
+        <div class="bg-green-100 dark:bg-green-800 p-4 rounded-xl text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">Trips Today</p>
+          <p class="text-2xl font-bold text-green-600 dark:text-green-400">24</p>
+        </div>
+        <div class="bg-yellow-100 dark:bg-yellow-800 p-4 rounded-xl text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">Completed Trips</p>
+          <p class="text-2xl font-bold text-yellow-600 dark:text-yellow-400">18</p>
+        </div>
+        <div class="bg-red-100 dark:bg-red-800 p-4 rounded-xl text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">Active Alerts</p>
+          <p class="text-2xl font-bold text-red-600 dark:text-red-400">3</p>
+        </div>
+      </div>
+
+      <!-- Analytics & Map -->
+      <div class="grid md:grid-cols-3 gap-4">
+        <!-- Analytics Charts Placeholder -->
+        <div class="md:col-span-2 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+          <h3 class="text-md font-semibold mb-3">System Analytics</h3>
+          <div id="charts-placeholder" class="h-64 flex items-center justify-center text-gray-400 dark:text-gray-500">
+            [Charts Placeholder: Vehicle Activity, Trips Trend]
+          </div>
+        </div>
+
+        <!-- Mini Map -->
+        <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+          <h3 class="text-md font-semibold mb-3">Live Vehicle Map</h3>
+          <!-- ✅ Real Map Container -->
+          <div id="admin-map" class="h-64 rounded-lg"></div>
+        </div>
+      </div>
+
+      <!-- Active Trips Table -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 p-4">
+        <h3 class="text-md font-semibold mb-3">Active Trips</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm text-left text-gray-700 dark:text-gray-300">
+            <thead class="bg-gray-100 dark:bg-gray-700">
+              <tr>
+                <th class="px-4 py-2">Bus</th>
+                <th class="px-4 py-2">Route</th>
+                <th class="px-4 py-2">Driver</th>
+                <th class="px-4 py-2">Status</th>
+                <th class="px-4 py-2">ETA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 dark:border-gray-700">
+                <td class="px-4 py-2">#12</td>
+                <td class="px-4 py-2">A → B</td>
+                <td class="px-4 py-2">John Doe</td>
+                <td class="px-4 py-2 text-green-600 dark:text-green-400">On Route</td>
+                <td class="px-4 py-2">10 mins</td>
+              </tr>
+              <tr class="border-b border-gray-200 dark:border-gray-700">
+                <td class="px-4 py-2">#15</td>
+                <td class="px-4 py-2">C → D</td>
+                <td class="px-4 py-2">Jane Smith</td>
+                <td class="px-4 py-2 text-yellow-600 dark:text-yellow-400">Delayed</td>
+                <td class="px-4 py-2">15 mins</td>
+              </tr>
+              <tr class="border-b border-gray-200 dark:border-gray-700">
+                <td class="px-4 py-2">#20</td>
+                <td class="px-4 py-2">B → C</td>
+                <td class="px-4 py-2">Alex Lee</td>
+                <td class="px-4 py-2 text-red-600 dark:text-red-400">Alert</td>
+                <td class="px-4 py-2">20 mins</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Alerts Feed -->
+      <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+        <h3 class="text-md font-semibold mb-3">Recent Alerts</h3>
+        <ul id="sys-alerts-list" class="space-y-2 text-sm text-gray-600 dark:text-gray-300 max-h-48 overflow-y-auto">
+          <li>⚠️ Traffic jam on Route B at 9:30 AM</li>
+          <li>🚨 Bus #20 delayed due to accident</li>
+          <li>✅ Route A completed on time</li>
+        </ul>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Your project JS -->
+  <script src="script.js"></script>
+</body>
+</html>

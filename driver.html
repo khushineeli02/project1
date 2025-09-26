@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Dashboard - Real-Time Transit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* enable class-based dark mode */
+    tailwind.config = { darkMode: 'class' };
+  </script>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+</head>
+<body class="font-sans bg-gray-50 dark:bg-gray-900 dark:text-white transition">
+
+  <!-- Top Navbar -->
+  <header class="bg-green-700 dark:bg-green-900 text-white py-4 shadow">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <h1 class="text-2xl font-bold">Driver Dashboard | Real-Time Transit</h1>
+      <div class="flex gap-3">
+        <button id="dark-toggle" class="bg-white text-green-700 px-3 py-1 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-white">🌓 Mode</button>
+        <a href="index.html" class="bg-white text-green-700 px-4 py-2 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-white">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="grid md:grid-cols-2 gap-6 p-6">
+
+    <!-- Map Section -->
+    <main class="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700">
+      <div class="p-4 border-b dark:border-gray-600">
+        <h2 class="text-lg font-semibold">Live Route Map</h2>
+      </div>
+      <!-- Map container -->
+      <div id="driver-map" class="h-[450px]"></div>
+      <div class="p-4 border-t text-sm dark:border-gray-600">
+        <p><strong>Bus:</strong> #12 | <strong>Speed:</strong> 40 km/h | <strong>Distance Covered:</strong> 12 km | <strong>ETA:</strong> 10 mins</p>
+      </div>
+    </main>
+
+    <!-- Controls & Info Panel -->
+    <aside class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 space-y-5">
+
+      <!-- Key Metrics Cards -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-green-100 dark:bg-green-800 p-3 rounded-lg text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">Trips Today</p>
+          <p class="text-xl font-bold text-green-600 dark:text-green-400">3</p>
+        </div>
+        <div class="bg-blue-100 dark:bg-blue-800 p-3 rounded-lg text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">Distance Covered</p>
+          <p class="text-xl font-bold text-blue-600 dark:text-blue-400">45 km</p>
+        </div>
+        <div class="bg-yellow-100 dark:bg-yellow-800 p-3 rounded-lg text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">On-Time Rate</p>
+          <p class="text-xl font-bold text-yellow-600 dark:text-yellow-400">95%</p>
+        </div>
+        <div class="bg-red-100 dark:bg-red-800 p-3 rounded-lg text-center">
+          <p class="text-sm text-gray-700 dark:text-gray-200">Active Alerts</p>
+          <p class="text-xl font-bold text-red-600 dark:text-red-400">1</p>
+        </div>
+      </div>
+
+      <!-- Trip Controls -->
+      <div>
+        <h3 class="text-md font-semibold mb-2">Trip Controls</h3>
+        <div class="space-y-2">
+          <button id="start-trip" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">Start Trip</button>
+          <button id="pause-trip" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600">Pause Trip</button>
+          <button id="end-trip" class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700">End Trip</button>
+        </div>
+      </div>
+
+      <!-- ETA Updates -->
+      <div>
+        <h3 class="text-md font-semibold mb-2">ETA Updates</h3>
+        <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1 max-h-28 overflow-y-auto">
+          <li>Stop 1: 5 mins</li>
+          <li>Stop 2: 12 mins</li>
+          <li>Stop 3: 20 mins</li>
+        </ul>
+      </div>
+
+      <!-- Route Suggestions -->
+      <div>
+        <h3 class="text-md font-semibold mb-2">Route Suggestions</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-300">⚠️ Heavy traffic ahead, consider Route B → C instead.</p>
+      </div>
+
+      <!-- Emergency Alert -->
+      <div>
+        <h3 class="text-md font-semibold mb-2">Emergency</h3>
+        <button id="send-alert" class="w-full bg-red-700 text-white py-2 rounded-lg hover:bg-red-800">Send Emergency Alert</button>
+      </div>
+
+      <!-- Message Control Room -->
+      <div>
+        <h3 class="text-md font-semibold mb-2">Message Control Room</h3>
+        <textarea id="driverMsg" placeholder="Type your message..." class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600"></textarea>
+        <button id="send-message" class="w-full mt-2 bg-blue-600 text-white py-1 rounded-lg hover:bg-blue-700">Send Message</button>
+      </div>
+
+      <!-- Trip History -->
+      <div>
+        <h3 class="text-md font-semibold mb-2">Trip History</h3>
+        <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-1 max-h-32 overflow-y-auto">
+          <li>Route A → B | 8:00 AM | 20 km</li>
+          <li>Route C → D | 10:30 AM | 15 km</li>
+        </ul>
+      </div>
+
+      <!-- Driver Info -->
+      <div>
+        <h3 class="text-md font-semibold mb-2">Driver Info</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-300">Name: John Doe | Shift: 7 AM - 3 PM</p>
+      </div>
+
+    </aside>
+ </div>
+
+ <!-- Leaflet JS -->
+ <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+ <script src="script.js"></script>
+</body>
+</html>

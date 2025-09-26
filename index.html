@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Transit Tracking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* enable class-based dark mode so toggling `document.documentElement.classList` works */
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="font-sans bg-gray-50">
+
+  <!-- Hero Section -->
+  <section class="relative bg-blue-700 text-white">
+    <div class="absolute inset-0 bg-blue-700/70"></div>
+    <div class="relative container mx-auto px-6 py-24 text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Real-Time Transit Tracking</h1>
+      <p class="text-lg mb-6 max-w-2xl mx-auto">
+        Connect passengers, drivers, and administrators with live public transport tracking for smarter cities
+      </p>
+      <div class="flex justify-center gap-4">
+        <button class="bg-white text-gray-900 px-5 py-2 rounded-lg shadow hover:bg-gray-100 flex items-center gap-2">
+          <span>📍</span> Track Live Buses
+        </button>
+        <input type="text" placeholder="Search..." class="px-4 py-2 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-300" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Role Selection -->
+  <section class="container mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-3">Choose Your Interface</h2>
+    <p class="text-center text-gray-600 mb-10">
+      Access the right tools for your role in the transport system
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Passenger Card -->
+      <div class="bg-white rounded-xl shadow hover:shadow-lg p-6 text-center border border-gray-100">
+        <div class="text-4xl mb-3">👥</div>
+        <h3 class="text-xl font-semibold mb-2">Passengers</h3>
+        <p class="text-gray-600 mb-4">Track buses in real-time, view schedules, and plan your journey with live updates</p>
+        <a href="user.html" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800">Access Passenger Portal</a>
+      </div>
+
+      <!-- Driver Card -->
+      <div class="bg-white rounded-xl shadow hover:shadow-lg p-6 text-center border border-gray-100">
+        <div class="text-4xl mb-3">🚐</div>
+        <h3 class="text-xl font-semibold mb-2">Drivers</h3>
+        <p class="text-gray-600 mb-4">Update your status, manage routes, and communicate with dispatch in real-time</p>
+        <a href="driver.html" class="bg-gray-100 text-gray-900 px-4 py-2 rounded-lg hover:bg-gray-200">Access Driver Portal</a>
+      </div>
+
+      <!-- Admin Card -->
+      <div class="bg-white rounded-xl shadow hover:shadow-lg p-6 text-center border border-gray-100">
+        <div class="text-4xl mb-3">🛡️</div>
+        <h3 class="text-xl font-semibold mb-2">Administrators</h3>
+        <p class="text-gray-600 mb-4">Monitor the entire system, manage routes, and access analytics dashboard</p>
+        <a href="admin.html" class="border border-gray-300 text-gray-900 px-4 py-2 rounded-lg hover:bg-gray-100">Access Admin Portal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Features -->
+  <section class="bg-gray-100 py-16">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-3">System Features</h2>
+      <p class="text-center text-gray-600 mb-10">Everything you need for efficient public transport management</p>
+
+      <div class="grid md:grid-cols-4 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white rounded-xl shadow p-6 text-center">
+          <div class="text-4xl mb-3">📍</div>
+          <h3 class="text-lg font-semibold mb-2">Real-Time Tracking</h3>
+          <p class="text-gray-600 text-sm">Live GPS tracking of all vehicles with accurate ETAs</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white rounded-xl shadow p-6 text-center">
+          <div class="text-4xl mb-3">👥</div>
+          <h3 class="text-lg font-semibold mb-2">Multi-Stakeholder</h3>
+          <p class="text-gray-600 text-sm">Dedicated interfaces for passengers, drivers, and administrators</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white rounded-xl shadow p-6 text-center">
+          <div class="text-4xl mb-3">🛣️</div>
+          <h3 class="text-lg font-semibold mb-2">Route Management</h3>
+          <p class="text-gray-600 text-sm">Dynamic route planning and schedule optimization</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-white rounded-xl shadow p-6 text-center">
+          <div class="text-4xl mb-3">📊</div>
+          <h3 class="text-lg font-semibold mb-2">Analytics Dashboard</h3>
+          <p class="text-gray-600 text-sm">Comprehensive insights and performance monitoring</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<script src="script.js"></script>
+
+</body>
+</html>
